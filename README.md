@@ -8,7 +8,7 @@
 
 Rim is a small macOS utility that controls menu bar visibility for each display. It keeps the menu bar visible on your MacBook's built-in display and automatically hides it on external displays, giving windows more room.
 
-**Rim 0.1.6 is an experimental test release.** This repository contains binary downloads and support. The application source remains private.
+**Rim 0.1.6 is an experimental test release.** This repository contains binary downloads and support. The source is available at [sonokr/rim](https://github.com/sonokr/rim) under the [MIT License](https://github.com/sonokr/rim/blob/main/LICENSE).
 
 ![App icon and menu bar icons](assets/brand-preview.png)
 
