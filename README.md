@@ -26,6 +26,7 @@ Rim is a small macOS utility that controls menu bar visibility for each display.
 - Configure **Launch at Login** when macOS makes it available. Rim only registers after you turn the switch on; additional approval may be required in System Settings.
 - No network requests or Accessibility, Screen Recording, or Automation permissions.
 - English interface with standard macOS controls.
+- An abstract 8-bit mark shared by the app and menu bar.
 
 ## Installation
 
