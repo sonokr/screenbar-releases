@@ -8,7 +8,7 @@
 
 Rim is a small macOS utility that controls menu bar visibility for each display. It keeps the menu bar visible on your MacBook's built-in display and automatically hides it on external displays, giving windows more room.
 
-**Public downloads are not available yet.** This repository is for future binary releases and support. The application source is private.
+**Rim 0.1.6 is an experimental test release.** This repository contains binary downloads and support. The application source remains private.
 
 ![App icon and menu bar icons](assets/brand-preview.png)
 
@@ -30,23 +30,28 @@ Rim is a small macOS utility that controls menu bar visibility for each display.
 
 ## Installation
 
-A Homebrew tap is in preparation. The following is the **planned command after publication** and does not work yet:
+Requires macOS 26 or later through Homebrew.
 
 ```sh
 brew install --cask sonokr/tap/rim
+open /Applications/Rim.app
 ```
 
-Public builds will be provided through [Releases](https://github.com/sonokr/screenbar-releases/releases). The [Homebrew tap](https://github.com/sonokr/homebrew-tap) will contain a Cask for the published build.
+You can also download [Rim 0.1.6](https://github.com/sonokr/screenbar-releases/releases/tag/v0.1.6) directly. The archive contains a Universal Binary for Apple Silicon and Intel; Intel hardware has not been verified.
+
+This build is **ad-hoc signed and not notarized by Apple**. macOS may block the first launch. Verify the source and follow [Apple's guidance](https://support.apple.com/102445) to allow it in **System Settings → Privacy & Security**, if appropriate. Quarantine is preserved; no macOS security settings are changed by the Cask.
+
+## Menu
+
+Display names align on the left and their states align on the right as plain text. Use **Settings…** to choose defaults or individual display overrides. **Quit & Restore** exits Rim and restores the settings from before launch.
 
 ## Status
 
-The current preview is **Rim 0.1.5**, with an English interface and English READMEs. The native settings window, normal shutdown, and recovery after force-quitting were verified on Apple Silicon with macOS 27.2.1 and two external displays. Earlier display-control testing used macOS 26.5.2 and one external display.
+The current test release is **Rim 0.1.6**, with an English interface, abstract pixel icons, and display status columns. The native settings window, normal shutdown, and recovery after force-quitting were verified on Apple Silicon with macOS 27.2.1 and two external displays. Earlier display-control testing used macOS 26.5.2 and one external display.
 
-Built-in and external displays used together, full screen, physical connection changes, sleep/wake, Intel hardware, and Homebrew installation, upgrades, and removal still need verification. Universal Binary generation supports both Apple Silicon and Intel; generating an Intel binary does not verify it on Intel hardware.
+Built-in and external displays used together, full screen, physical connection changes, sleep/wake, Intel hardware, and upgrades between published Homebrew versions still need verification. Universal Binary generation supports both Apple Silicon and Intel; generating an Intel binary does not verify it on Intel hardware.
 
 When launched from the build directory, macOS currently reports launch-at-login support as unavailable, so the switch is disabled and the app shows guidance. Registration and removal from the Applications folder have not been verified.
-
-Initial test releases are planned to use ad-hoc signing without Apple notarization. macOS may block the first launch. Verify the download source and follow [Apple's guidance](https://support.apple.com/102445) to decide whether to open the app. The Cask will preserve quarantine and will not change macOS security settings. Developer ID signing and notarization may be added later.
 
 ## Reporting issues
 
