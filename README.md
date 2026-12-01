@@ -41,6 +41,8 @@ You can also download [Rim 0.1.6](https://github.com/sonokr/screenbar-releases/r
 
 This build is **ad-hoc signed and not notarized by Apple**. macOS may block the first launch. Verify the source and follow [Apple's guidance](https://support.apple.com/102445) to allow it in **System Settings → Privacy & Security**, if appropriate. Quarantine is preserved; no macOS security settings are changed by the Cask.
 
+Dismiss the initial warning with **Done** before opening Privacy & Security. If Rim's **Open Anyway** entry is missing, quit and reopen System Settings to refresh the page, then choose **Open Anyway** and confirm **Open**.
+
 ## Menu
 
 Display names align on the left and their states align on the right as plain text. Use **Settings…** to choose defaults or individual display overrides. **Quit & Restore** exits Rim and restores the settings from before launch.
