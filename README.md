@@ -4,47 +4,51 @@
 
 <h1 align="center">Rim</h1>
 
-<p align="center">内蔵画面は常時表示。外部画面は自動非表示。</p>
+<p align="center">Keep the menu bar on your MacBook. Make room on your external displays.</p>
 
-Rimは、MacBookの内蔵ディスプレイと外部ディスプレイでメニューバーの表示を使い分けるmacOSユーティリティです。外部画面ではメニューバーを自動で隠し、その分の領域をウィンドウに使えるようにします。
+Rim is a small macOS utility that controls menu bar visibility for each display. It keeps the menu bar visible on your MacBook's built-in display and automatically hides it on external displays, giving windows more room.
 
-**現在は配布準備中です。公開版のアプリはまだ提供していません。** このリポジトリは今後のアプリ配布とサポート用です。アプリのソースコードは非公開で管理しています。
+**Public downloads are not available yet.** This repository is for future binary releases and support. The application source is private.
 
-![アプリアイコンとメニューバーアイコン](assets/brand-preview.png)
+![App icon and menu bar icons](assets/brand-preview.png)
 
-## 特徴
+## Features
 
-| 画面 | 初期設定でのメニューバー |
+| Display | Default menu bar behavior |
 | --- | --- |
-| MacBookの内蔵ディスプレイ | 常時表示 |
-| 外部ディスプレイ | 自動非表示。ポインタを上端に置くと表示 |
+| MacBook built-in display | Always visible |
+| External displays | Automatically hidden; move the pointer to the top edge to reveal it |
 
-- メニューバーから一時停止・再開・終了を操作できます。
-- macOS標準の設定画面で、内蔵・外部の既定値と画面ごとの表示を設定・保存できます。
-- 「ログイン時に起動」をオンにするとログイン項目へ登録します。必要な許可はシステム設定から行えます。
-- 起動前の設定を保存し、終了時に復元します。強制終了時は別プロセスが復元を試みます。
-- ネットワーク通信はなく、Accessibility・画面収録・Automationの許可は要求しません。
+- Choose defaults for built-in and external displays, or override an individual display, in a native macOS settings window.
+- Save your preferences across launches and display reconnections.
+- Pause, resume, open **Settings…**, or quit from the menu bar.
+- Restore the original settings when Rim quits. A separate recovery process also attempts restoration if Rim is force-quit.
+- Configure **Launch at Login** when macOS makes it available. Rim only registers after you turn the switch on; additional approval may be required in System Settings.
+- No network requests or Accessibility, Screen Recording, or Automation permissions.
+- English interface with standard macOS controls.
 
-## インストール
+## Installation
 
-Homebrew Tapを準備しています。以下は**公開後に予定しているコマンド**で、現在はまだ利用できません。
+A Homebrew tap is in preparation. The following is the **planned command after publication** and does not work yet:
 
 ```sh
 brew install --cask sonokr/tap/rim
 ```
 
-公開版は、このリポジトリの[Releases](https://github.com/sonokr/screenbar-releases/releases)から提供する予定です。[Homebrew Tap](https://github.com/sonokr/homebrew-tap)には公開版に対応したCaskを配置します。
+Public builds will be provided through [Releases](https://github.com/sonokr/screenbar-releases/releases). The [Homebrew tap](https://github.com/sonokr/homebrew-tap) will contain a Cask for the published build.
 
-## 開発状況
+## Status
 
-現在の配布候補は、macOS標準の設定画面を追加したRim 0.1.4です。表示・復元処理は旧版でApple Silicon / macOS 26.5.2 / 外部ディスプレイ1台の実機確認を行っています。公開前に、内蔵・外部画面の同時使用、メニュー操作、接続・切断、スリープ復帰、フルスクリーンなどの確認を進めています。Universal Binaryの生成には対応していますが、Intel実機での動作確認とは別です。
+The current preview is **Rim 0.1.5**, with an English interface and English READMEs. The native settings window, normal shutdown, and recovery after force-quitting were verified on Apple Silicon with macOS 27.2.1 and two external displays. Earlier display-control testing used macOS 26.5.2 and one external display.
 
-当面は、アドホック署名・未公証の試験版として配布する予定です。macOSが初回起動をブロックする場合があるため、入手元を確認した上で[Appleの案内](https://support.apple.com/ja-jp/102445)に従って利用を判断してください。Homebrew側からquarantine属性を削除したり、セキュリティ設定を変更したりする処理は入れません。
+Built-in and external displays used together, full screen, physical connection changes, sleep/wake, Intel hardware, and Homebrew installation, upgrades, and removal still need verification. Universal Binary generation supports both Apple Silicon and Intel; generating an Intel binary does not verify it on Intel hardware.
 
-公開前にHomebrew経由のインストール・更新・削除の検証も進めます。Developer ID署名・公証は、将来追加する場合に別途対応します。
+When launched from the build directory, macOS currently reports launch-at-login support as unavailable, so the switch is disabled and the app shows guidance. Registration and removal from the Applications folder have not been verified.
 
-## 不具合の報告
+Initial test releases are planned to use ad-hoc signing without Apple notarization. macOS may block the first launch. Verify the download source and follow [Apple's guidance](https://support.apple.com/102445) to decide whether to open the app. The Cask will preserve quarantine and will not change macOS security settings. Developer ID signing and notarization may be added later.
 
-[Issues](https://github.com/sonokr/screenbar-releases/issues)に、macOSのバージョン、画面構成、操作手順、期待した動作と実際の動作を記載してください。診断ログを共有する場合は、画面名や識別子など、公開したくない情報を除いてください。
+## Reporting issues
 
-非公開のmacOS APIを使用しているため、OS更新で動作が変わる可能性があります。
+Open an [issue](https://github.com/sonokr/screenbar-releases/issues) with your macOS version, display setup, steps to reproduce, expected behavior, and actual behavior. Remove display names, identifiers, or other information you do not want to share before posting diagnostics.
+
+Rim uses private macOS APIs, so OS updates may affect its behavior.
